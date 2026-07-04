@@ -3,9 +3,12 @@ import { useNavigate } from "react-router";
 import { useLocation } from "react-router";
 import { Link } from "react-router";
 export async function loader({ params }: any) {
-  const products = await fetch(
-    `http://localhost:5000/api/products/${params.id}`,
-  ).then((response) => response.json());
+  const API_URL =
+    (import.meta as ImportMeta & { env?: { VITE_API_URL?: string } }).env
+      ?.VITE_API_URL ?? "http://localhost:5000";
+  const products = await fetch(`${API_URL}/api/products/${params.id}`).then(
+    (response) => response.json(),
+  );
   console.log(products);
   return products;
 }
