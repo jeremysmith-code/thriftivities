@@ -2,8 +2,11 @@ import { Link } from "react-router";
 import { useLoaderData } from "react-router";
 
 export async function loader() {
-  const products = await fetch("http://localhost:5000/api/products").then(
-    (response) => response.json(),
+  const API_URL =
+    (import.meta as ImportMeta & { env?: { VITE_API_URL?: string } }).env
+      ?.VITE_API_URL ?? "http://localhost:5000";
+  const products = await fetch(`${API_URL}/api/products`).then((response) =>
+    response.json(),
   );
   console.log(products);
   return products;

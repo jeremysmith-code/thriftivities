@@ -27,9 +27,12 @@ export default function Product() {
 
       return;
     }
+    const API_URL =
+      (import.meta as ImportMeta & { env?: { VITE_API_URL?: string } }).env
+        ?.VITE_API_URL ?? "http://localhost:5000";
 
     try {
-      const response = await fetch("http://localhost:5000/api/cart", {
+      const response = await fetch(`${API_URL}/api/cart`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

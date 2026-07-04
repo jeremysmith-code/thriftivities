@@ -43,7 +43,11 @@ export default function Profile() {
           return;
         }
 
-        const response = await fetch("http://localhost:5000/api/cart", {
+        const API_URL = (
+          import.meta as ImportMeta & { env?: { VITE_API_URL?: string } }
+        ).env?.VITE_API_URL ?? "http://localhost:5000";
+
+        const response = await fetch(`${API_URL}/api/cart`, {
           headers: {
             Authorization: `Bearer ${token}`,
           },
